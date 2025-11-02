@@ -1,0 +1,137 @@
+:root{
+  --accent: #5b8def;
+  --accent-600: #3f6fd6;
+  --bg: linear-gradient(180deg,#fbfdff 0%, #f4f8ff 100%);
+  --card: #ffffff;
+  --muted: #6b7280;
+  --max-width: 1100px;
+  --radius: 12px;
+  --shadow: 0 8px 30px rgba(16,24,40,0.06);
+  --glass: rgba(255,255,255,0.7);
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+
+/* Put the main layered background on the root (html) so it shows consistently across all pages and expands to full viewport */
+html{
+  background-image: url("../images/tech-background.svg"), url("../images/pattern.svg"), var(--bg);
+  background-repeat: no-repeat, repeat, no-repeat;
+  background-position: top center, center center, 0 0;
+  background-size: cover, auto 140px, cover;
+  background-attachment: fixed;
+  background-blend-mode: normal, overlay, overlay;
+}
+
+body{
+  font-family: Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,'Helvetica Neue',Arial;
+  margin:0;color:#0f172a;-webkit-font-smoothing:antialiased;
+  line-height:1.5;font-size:16px;position:relative;overflow-x:hidden;background:transparent;
+}
+
+/* Decorative animated background blobs (pure CSS, low-cost blur) */
+body::before,
+body::after{
+  content: "";
+  position:fixed;
+  z-index:-2;
+  pointer-events:none;
+  filter: blur(60px) saturate(110%);
+  transition:opacity .3s ease;
+}
+body::before{
+  left:-12vw;top:-8vh;width:60vw;height:60vw;
+  background: radial-gradient(circle at 30% 30%, rgba(91,141,239,0.42), rgba(95,192,255,0.18) 40%, transparent 60%);
+  transform:translate3d(0,0,0);
+  animation: float-blob-1 14s ease-in-out infinite;
+}
+body::after{
+  right:-10vw;bottom:-6vh;width:55vw;height:55vw;
+  background: radial-gradient(circle at 70% 70%, rgba(158,87,255,0.26), rgba(91,141,239,0.12) 45%, transparent 65%);
+  transform:translate3d(0,0,0);
+  animation: float-blob-2 18s ease-in-out infinite;
+}
+
+@keyframes float-blob-1{
+  0%{transform:translate3d(0,0,0) scale(1) rotate(0deg)}
+  50%{transform:translate3d(3vw,2vh,0) scale(1.06) rotate(6deg)}
+  100%{transform:translate3d(0,0,0) scale(1) rotate(0deg)}
+}
+@keyframes float-blob-2{
+  0%{transform:translate3d(0,0,0) scale(1) rotate(0deg)}
+  50%{transform:translate3d(-3vw,-2vh,0) scale(1.04) rotate(-6deg)}
+  100%{transform:translate3d(0,0,0) scale(1) rotate(0deg)}
+}
+.container{max-width:var(--max-width);margin:0 auto;padding:1.25rem}
+
+/* Header */
+.site-header{backdrop-filter:blur(6px);position:sticky;top:0;z-index:40;border-bottom:1px solid rgba(15,23,42,0.04);background:rgba(255,255,255,0.6)}
+.nav-bar{display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.logo{font-weight:700;color:var(--accent-600);text-decoration:none;font-size:1.125rem}
+.nav-list{list-style:none;margin:0;padding:0;display:flex;gap:0.25rem}
+.nav-list li{display:inline}
+.nav-link{display:inline-block;padding:.6rem .9rem;border-radius:10px;text-decoration:none;color:inherit;font-weight:600}
+.nav-link:hover{background:rgba(91,141,239,0.10);color:var(--accent-600)}
+.nav-link.active{background:linear-gradient(90deg,rgba(91,141,239,0.12),rgba(95,192,255,0.06));color:var(--accent-600)}
+.nav-toggle{display:none;background:none;border:0;font-size:1.25rem}
+
+/* Hero */
+.hero{display:flex;gap:2rem;align-items:center;padding:3.25rem 0}
+.hero-text{flex:1}
+.hero h1{font-size:2.25rem;margin:.2rem 0;line-height:1.05;color:#071130}
+.lead{color:var(--muted);font-size:1.05rem;margin:0.5rem 0}
+.muted{color:var(--muted);font-size:0.95rem;margin-top:0.5rem}
+.hero-image img{width:380px;max-width:42vw;border-radius:16px;object-fit:cover;box-shadow:var(--shadow)}
+
+/* Cards */
+.intro-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem;padding:2rem 0}
+.card{background:var(--card);border-radius:var(--radius);padding:1.2rem;box-shadow:var(--shadow)}
+
+.two-col{display:grid;grid-template-columns:2fr 1fr;gap:2rem;margin:2rem 0}
+.skills{list-style:none;padding:0;margin:0}
+.skills li{padding:0.25rem 0}
+
+/* Gallery */
+.gallery-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.gallery-item{width:100%;height:220px;object-fit:cover;border-radius:12px;cursor:pointer;display:block;transition:transform .22s ease, box-shadow .22s ease}
+.gallery-item:hover{transform:translateY(-6px);box-shadow:var(--shadow)}
+
+/* Modal */
+.modal{position:fixed;inset:0;background:rgba(2,6,23,0.6);display:none;align-items:center;justify-content:center;padding:2rem}
+.modal[aria-hidden="false"]{display:flex}
+.modal img{max-width:92%;max-height:84%;border-radius:12px}
+.modal-close{position:absolute;top:18px;right:18px;background:#fff;border-radius:50%;border:0;width:44px;height:44px;box-shadow:var(--shadow)}
+.modal-nav{position:absolute;top:50%;transform:translateY(-50%);background:transparent;border:0;color:#fff;font-size:2rem;padding:0 1rem}
+#modal-prev{left:18px}#modal-next{right:18px}
+
+/* Contact */
+.contact-page form{max-width:700px}
+label{display:block;margin-top:1rem;font-weight:600}
+input,textarea{width:100%;padding:.8rem;border:1px solid #e6eefb;border-radius:10px;margin-top:.4rem;background:transparent}
+.btn{background:var(--accent-600);color:#fff;padding:.65rem 1.1rem;border-radius:10px;border:0;display:inline-block;margin-top:1rem;text-decoration:none;font-weight:700}
+.btn-outline{background:transparent;border:1px solid var(--accent);color:var(--accent)}
+.form-status{margin-top:.8rem;color:green}
+
+.site-footer{border-top:1px solid rgba(15,23,42,0.04);padding:1rem 0;margin-top:2rem;font-size:.95rem;color:var(--muted)}
+
+/* Utilities */
+.hidden{display:none}
+
+/* Responsive */
+@media (max-width:900px){
+  .hero{flex-direction:column;padding:2rem 0}
+  .hero-image img{max-width:75vw}
+}
+@media (max-width:760px){
+  .nav-toggle{display:block}
+  .nav-list{display:none;flex-direction:column;position:absolute;top:64px;right:1rem;background:var(--glass);padding:0.75rem;border-radius:12px;box-shadow:var(--shadow)}
+  .nav-list.open{display:flex}
+  .two-col{grid-template-columns:1fr}
+  .gallery-item{height:160px}
+}
+
+/* small screens tweak */
+@media (max-width:420px){
+  .hero h1{font-size:1.6rem}
+  .hero-image img{width:100%;border-radius:12px}
+}

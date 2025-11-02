@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Tech background SVG added by user; reduced overall opacity so it can be used as a subtle decorative background -->
+<svg width="1920" height="1080" viewBox="0 0 1920 1080"
+  xmlns="http://www.w3.org/2000/svg" opacity="0.12">
+  <defs>
+    <linearGradient id="grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4A6CF7"/>
+      <stop offset="100%" stop-color="#8A2BE2"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1920" height="1080" fill="url(#grad)"/>
+
+  <!-- Tech Lines + Circles -->
+  <g stroke="rgba(255,255,255,0.15)" stroke-width="2" fill="none">
+    <circle cx="300" cy="200" r="80"/>
+    <circle cx="1600" cy="300" r="120"/>
+    <circle cx="900" cy="800" r="100"/>
+    <line x1="300" y1="200" x2="900" y2="800"/>
+    <line x1="900" y1="800" x2="1600" y2="300"/>
+  </g>
+</svg>
